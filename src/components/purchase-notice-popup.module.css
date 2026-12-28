@@ -1,0 +1,102 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(580px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: #182339;
+  box-shadow: 0 24px 90px rgb(3 12 34 / 34%);
+  overflow: hidden;
+  font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  letter-spacing: -.025em;
+  text-align: left;
+}
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: rgb(5 14 33 / 65%); }
+:global(html):has(.dialog[open]) { overflow: hidden; }
+.scrollArea { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 184px;
+  padding: 22px 26px 25px;
+  background: #071832;
+  color: white;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #071832 5%, #071832ed 40%, #07183298 70%, #07183248), url('/uploads/hero-computer.webp') right 52% / cover no-repeat;
+}
+.brand { display: flex; gap: 9px; align-items: center; font-size: 17px; font-weight: 800; margin-bottom: 18px; }
+.brandMark { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #2c63c9; color: #fff; font-size: 18px; line-height: 1; }
+.close {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  background: rgb(6 19 42 / 66%);
+  cursor: pointer;
+}
+.close svg { width: 26px; height: 26px; }
+.kicker { color: #b7d9fc; font-size: 14px; font-weight: 700; line-height: 1.5; margin: 0 0 7px; }
+.title { color: #fff; margin: 0; font-weight: 800; font-size: clamp(22px, 4.1vw, 30px); line-height: 1.32; letter-spacing: -.055em; word-break: keep-all; }
+.title strong { display: block; color: #ffd09a; font-weight: 900; }
+.content { padding: 23px 26px 20px; }
+.heading { color: #0d2040; font-size: 22px; font-weight: 850; line-height: 1.35; margin: 0 0 13px; letter-spacing: -.045em; }
+.items { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0 0 19px; }
+.items li { display: flex; align-items: flex-start; gap: 10px; font-size: 16px; font-weight: 600; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.items svg { flex: 0 0 21px; width: 21px; height: 21px; margin-top: 1px; color: #1956b5; }
+.details { display: grid; gap: 8px; }
+.detailRow { display: flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 600; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.detailRow strong { flex: 0 0 auto; border-radius: 8px; padding: 5px 10px; font-size: 14px; font-weight: 800; line-height: 1.45; }
+.excluded { background: #fcebed; color: #982b39; }
+.busan { background: #e7f0ff; color: #124986; }
+.actions { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 26px; background: #fff; border-top: 1px solid #e3e8ef; }
+.skip { display: flex; align-items: center; min-height: 44px; gap: 8px; cursor: pointer; color: #3a4658; font-size: 14px; font-weight: 600; line-height: 1.4; word-break: keep-all; }
+.skip input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #164c99; cursor: pointer; }
+.confirm { flex: 0 0 auto; min-height: 46px; border: 0; border-radius: 10px; padding: 10px 22px; color: #fff; background: #103779; font-weight: 800; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.confirm:hover { background: #092653; }
+.confirm:focus-visible, .close:focus-visible, .skip input:focus-visible { outline: 3px solid #5b9dff; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .dialog { width: calc(100% - 24px); border-radius: 17px; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .hero { min-height: 155px; padding: 17px 18px 20px; }
+  .hero::before { background: linear-gradient(90deg, #071832 0%, #071832e8 48%, #071832a8 100%), url('/uploads/hero-computer.webp') right center / cover no-repeat; }
+  .brand { font-size: 15px; margin-bottom: 12px; }
+  .brandMark { width: 23px; height: 23px; font-size: 16px; }
+  .close { top: 7px; right: 7px; }
+  .kicker { font-size: 13px; margin-bottom: 6px; }
+  .title { font-size: clamp(20px, 5.8vw, 26px); }
+  .content { padding: 18px 18px 16px; }
+  .heading { font-size: 20px; margin-bottom: 12px; }
+  .items { gap: 9px; margin-bottom: 15px; }
+  .items li { font-size: 15px; gap: 8px; }
+  .items svg { flex-basis: 19px; width: 19px; height: 19px; }
+  .detailRow { font-size: 14px; gap: 8px; }
+  .detailRow strong { font-size: 13px; padding: 5px 8px; }
+  .actions { padding: 10px 14px; }
+  .skip { font-size: 13px; gap: 6px; }
+  .confirm { font-size: 15px; padding: 10px 14px; }
+}
+@media (max-width: 350px) {
+  .dialog { width: calc(100% - 16px); }
+  .hero, .content { padding-left: 14px; padding-right: 14px; }
+  .actions { padding-left: 10px; padding-right: 10px; gap: 6px; }
+  .skip { font-size: 12px; }
+  .confirm { padding: 10px 11px; font-size: 14px; }
+}
