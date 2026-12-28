@@ -111,7 +111,7 @@ export default function PurchaseNoticePopup() {
           <input ref={skipRef} type="checkbox" />
           <span>오늘 하루 보지 않기</span>
         </label>
-        <button type="button" className={styles.confirm} onClick={dismiss}>확인했습니다</button>
+        <button type="button" className={styles.confirm} onClick={dismiss}>닫기</button>
       </div>
     </dialog>
   );
